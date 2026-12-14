@@ -119,6 +119,7 @@ function renderSchedule(){
  });
  if(!shown)host.innerHTML='<div class="empty">Nenhuma atividade cadastrada nesta modalidade.</div>';
 }
+$('filter').addEventListener('change',renderSchedule);
 renderSchedule();
 </script>
 </body></html>
