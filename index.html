@@ -23,15 +23,13 @@ h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:9px 0 3px}.hero p{marg
 #filter:focus{border-color:var(--green);box-shadow:0 0 0 3px #00857720}
 .section{margin:22px 0}.section h2{font-size:17px;color:var(--blue);margin:0 0 10px;padding-left:2px}
 .event{background:#fff;border:1px solid var(--line);border-radius:13px;margin:9px 0;overflow:hidden;box-shadow:0 2px 7px #183b4b08}
-.event-row{display:grid;grid-template-columns:190px minmax(0,1fr) auto;align-items:center;gap:14px;padding:14px 16px}
+.event-row{display:grid;grid-template-columns:190px minmax(0,1fr);align-items:center;gap:14px;padding:14px 16px}
 .date{color:var(--blue);font-size:13px;font-weight:800;line-height:1.35}
 .title-area{min-width:0}.explain-trigger,.plain-title{display:block;width:100%;border:0;background:none;padding:0;text-align:left;color:var(--ink);font-size:14px;font-weight:700;line-height:1.4}
 .explain-trigger{cursor:pointer;color:var(--blue);text-decoration:underline;text-decoration-color:#9bb8c8;text-underline-offset:3px}
 .explain-trigger:hover{color:var(--green);text-decoration-color:var(--green)}
-.plus{width:36px;height:36px;border:0;border-radius:9px;background:var(--soft);color:var(--green);font-size:21px;cursor:pointer;display:grid;place-items:center;transition:.15s}
-.plus:hover,.plus[aria-expanded="true"]{background:var(--green);color:#fff}
-.details{display:none;padding:0 18px 15px 220px;font-size:13px;color:#435767}
-.details.visible{display:block}.detail-line{margin:5px 0}.detail-line strong{color:var(--green)}
+.details{display:block;padding:0 18px 15px 220px;font-size:13px;color:#435767}
+.detail-line{margin:5px 0}.detail-line strong{color:var(--green)}
 .explanation{display:none;margin:0 14px 14px 220px;padding:12px 14px;background:#f0f7f8;border-left:3px solid var(--green);border-radius:8px;font-size:13px;color:#344d61}
 .explanation.visible{display:block}.explanation strong{color:var(--green)}
 .empty{padding:24px;background:#fff;border:1px dashed #b8c9d2;border-radius:12px;text-align:center;color:var(--muted)}
@@ -39,7 +37,7 @@ h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:9px 0 3px}.hero p{marg
 @media(max-width:650px){
  .page{width:calc(100% - 20px);margin:12px auto 26px}.hero{padding:20px;border-radius:15px}.crest{width:70px;height:70px}
  .controls{grid-template-columns:1fr}.event-row{grid-template-columns:1fr auto;gap:7px 10px;padding:13px}
- .date{grid-column:1 / -1;font-size:12px}.title-area{grid-column:1;grid-row:2}.plus{grid-column:2;grid-row:1 / span 2}
+ .date{grid-column:1 / -1;font-size:12px}.title-area{grid-column:1 / -1}
  .details{padding:0 13px 13px;font-size:12px}.explanation{margin:0 10px 12px;padding:11px;font-size:12px}
 }
 </style>
@@ -53,7 +51,6 @@ h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:9px 0 3px}.hero p{marg
 
 <div class="help">
  <span><b>1</b> Clique no nome sublinhado para ver a explicação.</span>
- <span><b>＋</b> Use o botão para ver responsável e local.</span>
 </div>
 <div class="controls controls-single">
  <select id="filter" aria-label="Selecionar avaliação">
@@ -101,8 +98,7 @@ function renderSchedule(){
    if(extra){title=document.createElement('button');title.type='button';title.className='explain-trigger';title.textContent=e.title;title.setAttribute('aria-expanded','false');}
    else{title=document.createElement('span');title.className='plain-title';title.textContent=e.title;}
    titleArea.appendChild(title);
-   const plus=document.createElement('button');plus.type='button';plus.className='plus';plus.textContent='＋';plus.setAttribute('aria-expanded','false');plus.setAttribute('aria-label','Mostrar responsável e local');
-   row.append(date,titleArea,plus);
+   row.append(date,titleArea);
    if(extra){
     const explanation=document.createElement('div');explanation.className='explanation';
     explanation.innerHTML='<strong>'+esc(extra.title)+'</strong><p class="detail-line">'+esc(extra.text)+'</p>';
@@ -111,7 +107,6 @@ function renderSchedule(){
    } else card.appendChild(row);
    const details=document.createElement('div');details.className='details';
    details.innerHTML='<p class="detail-line">'+esc(e.description)+'</p><p class="detail-line"><strong>Responsável:</strong> '+esc(e.responsible)+'</p><p class="detail-line"><strong>Onde:</strong> '+esc(e.where)+'</p>';
-   plus.addEventListener('click',()=>{const open=details.classList.toggle('visible');plus.setAttribute('aria-expanded',String(open));plus.textContent=open?'−':'＋';});
    card.appendChild(details);
    section.appendChild(card);
   });
